@@ -1,4 +1,4 @@
--- Doktrinoloji: üyelik, yazı ve yetki kuralları.
+-- Doctrinology: üyelik, yazı ve yetki kuralları.
 -- Okuma herkese açıktır. Üyelik talebi yönetici onayıyla hesaba dönüşür. Üyeler yalnızca kendi yazılarını
 -- yazıp onaya gönderir; yayımlama ve geri kalan her şey yöneticinindir. Kurallar burada, veritabanında uygulanır.
 
@@ -55,7 +55,7 @@ create index articles_status_date_idx on public.articles (status, date desc);
 
 create table public.settings (
   id boolean primary key default true check (id),
-  title text not null default 'Doktrinoloji',
+  title text not null default 'Doctrinology',
   tagline text not null default '',
   url text not null default '',
   categories text[] not null default '{}'

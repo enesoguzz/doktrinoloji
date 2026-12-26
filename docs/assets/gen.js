@@ -1,9 +1,9 @@
-// Doktrinoloji: içerikten üretilen dosyalar (sayfa iskeletleri, site haritası, RSS).
+// Doctrinology: içerikten üretilen dosyalar (sayfa iskeletleri, site haritası, RSS).
 // scripts/build.mjs kullanır; scripts/sync.mjs de veritabanından içerik çektikten sonra onu çalıştırır.
-import {esc} from './md.js?v=9';
+import {esc} from './md.js?v=10';
 
 // Tarayıcı önbelleği: sitenin kodu (CSS/JS) her değiştiğinde bu sayıyı artırın.
-export const V='9';
+export const V='10';
 
 const FONTS=`<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">`;
 const LOGO=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--acc)"/><path d="M9 8h6.5a8 8 0 0 1 0 16H9z" fill="none" stroke="#fff" stroke-width="3"/><rect x="13" y="13.5" width="5" height="5" fill="#fff"/></svg>`;
@@ -42,7 +42,7 @@ ${FONTS}
 <div id="prog"></div>
 <nav><div class="nb">
   <span></span>
-  <a class="logo" href="./" aria-label="Doktrinoloji ana sayfa">${LOGO}DOKTRİNOLOJİ</a>
+  <a class="logo" href="./" aria-label="Doctrinology ana sayfa">${LOGO}DOCTRINOLOGY</a>
   <button class="mb" id="mb" aria-label="Menüyü aç" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M9 18h12" stroke="currentColor" stroke-width="2"/></svg></button>
 </div></nav>
 <div class="scrim" id="scrim" hidden></div>

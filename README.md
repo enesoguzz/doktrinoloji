@@ -3,9 +3,9 @@ We created a program which solves system of linear equations. Two files are bein
 
 ---
 
-## Doktrinoloji web sitesi
+## Doctrinology web sitesi
 
-`docs/` klasörü, Doktrinoloji yayın platformunun sitesidir ve GitHub Pages ile yayımlanır (Settings → Pages → "Deploy from a branch" → `main` / `/docs`).
+`docs/` klasörü, Doctrinology yayın platformunun sitesidir ve GitHub Pages ile yayımlanır (Settings → Pages → "Deploy from a branch" → `main` / `/docs`).
 
 - **Okuma** herkese açıktır, üyelik gerekmez.
 - **Üyelik** (`/uye/`): ziyaretçi talep gönderir, yönetici onaylayınca hesap yazı yazabilir. Üyeler yalnızca kendi yazılarını yazar ve onaya gönderir.

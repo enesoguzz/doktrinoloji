@@ -1,5 +1,5 @@
 -- Sitenin ilk içeriği (bir kez, boş veritabanında çalıştırılır).
-insert into public.settings (title, tagline, url, categories) values ('Doktrinoloji', 'Genç düşünürlerin doktrinlerini yazı, görsel ve etkileşimli motorlarla yayımladığı açık platform.', 'https://enesoguzz.github.io/doktrinoloji/', array['Bilim', 'Teknoloji', 'Şehir', 'Toplum', 'Çevre']);
+insert into public.settings (title, tagline, url, categories) values ('Doctrinology', 'Genç düşünürlerin doktrinlerini yazı, görsel ve etkileşimli motorlarla yayımladığı açık platform.', 'https://enesoguzz.github.io/doktrinoloji/', array['Bilim', 'Teknoloji', 'Şehir', 'Toplum', 'Çevre']);
 
 insert into public.authors (id, name, role, color, bio, photo) values
   ('ela', 'Ela Karaman', 'Gıda mühendisliği öğrencisi', '#e8553a', 'Mutfaktan laboratuvara uzanan sorular soruyor. Gıda güvenliğini herkesin anlayabileceği bir dille anlatmayı amaçlıyor.', ''),

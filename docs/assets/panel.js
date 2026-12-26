@@ -1,9 +1,9 @@
-// Doktrinoloji panelleri. /admin/ yönetim paneli, /uye/ üyelik ve yazı ekranlarıdır; ikisi de bu dosyayı kullanır.
+// Doctrinology panelleri. /admin/ yönetim paneli, /uye/ üyelik ve yazı ekranlarıdır; ikisi de bu dosyayı kullanır.
 // Buradaki görünürlük kuralları yalnızca kolaylık içindir. Asıl yetki kuralları veritabanındadır (supabase/migrations).
-import {render,esc,engineLabel,readMinutes,trDate,ENGINE_NAMES,WORD_LIMIT,wordCount,hasHeading,hasInlineImage} from './md.js?v=9';
-import {COVERS} from './covers.js?v=9';
-import {ENGINES} from './engines.js?v=9';
-import {DB} from './db.config.js?v=9';
+import {render,esc,engineLabel,readMinutes,trDate,ENGINE_NAMES,WORD_LIMIT,wordCount,hasHeading,hasInlineImage} from './md.js?v=10';
+import {COVERS} from './covers.js?v=10';
+import {ENGINES} from './engines.js?v=10';
+import {DB} from './db.config.js?v=10';
 
 const $=id=>document.getElementById(id);
 const root=$('root');
@@ -110,7 +110,7 @@ async function upload(u){
 const LOGO=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#1a2ad1"/><path d="M9 8h6.5a8 8 0 0 1 0 16H9z" fill="none" stroke="#fff" stroke-width="3"/><rect x="13" y="13.5" width="5" height="5" fill="#fff"/></svg>`;
 const DOOR_ART='<svg viewBox="0 0 680 860" preserveAspectRatio="xMidYMid slice"><rect width="680" height="860" fill="#0b0d12"/><path d="M150 170h210a260 260 0 0 1 0 520H150z" fill="none" stroke="#1a2ad1" stroke-width="96"/><rect x="286" y="356" width="148" height="148" fill="#fff"/><path d="M0 170h680M0 690h680M150 0v860M434 0v860" stroke="#fff" stroke-opacity=".09"/></svg>';
 function door(html){
-  root.innerHTML=`<div class="door"><div class="dart" aria-hidden="true">${DOOR_ART}</div><div class="dmain"><a class="logo" href="../">${LOGO}DOKTRİNOLOJİ</a><div class="dbox">${html}</div><a class="dback" href="../">← Siteye dön</a></div></div>`;
+  root.innerHTML=`<div class="door"><div class="dart" aria-hidden="true">${DOOR_ART}</div><div class="dmain"><a class="logo" href="../">${LOGO}DOCTRINOLOGY</a><div class="dbox">${html}</div><a class="dback" href="../">← Siteye dön</a></div></div>`;
 }
 const pass=(id,label,ac,min)=>`<label class="fld">${label}<span class="pw"><input id="${id}" type="password" autocomplete="${ac}" required${min?` minlength="${min}"`:''} maxlength="72"><button type="button" data-eye="${id}">Göster</button></span>${min?`<small>En az ${min} karakter</small>`:''}</label>`;
 const eyes=()=>document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Gizle':'Göster'});
@@ -161,7 +161,7 @@ async function logout(){
 function frame(tab,html){
   const n1=members.filter(m=>m.status==='pending').length,n2=articles.filter(a=>a.status==='submitted').length;
   const T=ADMIN?[['genel','Genel bakış'],['uyeler','Üyeler',n1],['yazilar','Yazılar',n2],['yazarlar','Yazarlar'],['ayarlar','Ayarlar'],['hesap','Hesabım']]:[['yazilar','Yazılarım'],['hesap','Hesabım']];
-  root.innerHTML=`<div class="shellp"><header class="pside"><a class="logo" href="../">${LOGO}<span>DOKTRİNOLOJİ<small>${ADMIN?'Yönetim':'Üye'}</small></span></a>
+  root.innerHTML=`<div class="shellp"><header class="pside"><a class="logo" href="../">${LOGO}<span>DOCTRINOLOGY<small>${ADMIN?'Yönetim':'Üye'}</small></span></a>
   <nav class="pnav" aria-label="Panel">${T.map(([k,t,n])=>`<a href="#${k}"${k===tab?' aria-current="page"':''}>${t}${n?`<i>${n}</i>`:''}</a>`).join('')}</nav>
   <div class="pfoot"><b>${esc(me.full_name)}</b><span>${esc(me.email)}</span><button class="lk" id="out">Çıkış yap</button></div></header>
   <main class="apage">${html}</main></div>`;

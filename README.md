@@ -3,9 +3,9 @@ We created a program which solves system of linear equations. Two files are bein
 
 ---
 
-## Doktrinoloji web sitesi
+## Doctrinology web sitesi
 
-`docs/` klasörü, Doktrinoloji yayın platformunun sitesidir ve GitHub Pages ile yayımlanır (Settings → Pages → "Deploy from a branch" → `main` / `/docs`).
+`docs/` klasörü, Doctrinology yayın platformunun sitesidir ve GitHub Pages ile yayımlanır (Settings → Pages → "Deploy from a branch" → `main` / `/docs`).
 
 - **Yönetim paneli:** sitenin `/admin/` adresi. Yazı ekleme ve düzenleme, görsel yükleme, yazarlar ve site ayarları buradan yapılır. Giriş için bu depoya "Contents: Read and write" izni olan bir GitHub erişim anahtarı gerekir. Panel her kayıtta depoya tek bir commit atar, site bir iki dakika içinde güncellenir.
 - **İçerik:** `docs/content/site.json` (ayarlar, yazarlar, kategoriler), `docs/content/index.json` (yazı listesi), `docs/content/yazilar/*.json` (yazılar), `docs/media/` (yüklenen görseller).

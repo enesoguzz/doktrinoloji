@@ -1,6 +1,6 @@
-import {render,esc,trDate} from './md.js?v=8';
-import {COVERS} from './covers.js?v=8';
-import {ENGINES} from './engines.js?v=8';
+import {render,esc,trDate} from './md.js?v=9';
+import {COVERS} from './covers.js?v=9';
+import {ENGINES} from './engines.js?v=9';
 
 const $=id=>document.getElementById(id);
 const meta=n=>document.querySelector(`meta[name="${n}"]`)?.content||'';
@@ -28,13 +28,13 @@ const sampleNote=()=>A.some(a=>a.sample)?'Örnek olarak işaretli yazılar tasar
 function chrome(){
   const write=!!site.contactEmail;
   $('side').innerHTML=`<div class="shead"><span>Menü</span><button class="mb" id="mc2" aria-label="Menüyü kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2"/></svg></button></div>
-  <a href="${H}#kesfet">Keşfet</a><a href="${H}#son">Son yazılar</a>${A.some(a=>a.engine)?`<a href="${H}#motorlar">Etkileşimli yazılar</a>`:''}<a href="${H}#yazarlar">Yazarlar</a>${write?`<a href="${H}#yazar-ol">Yazar ol</a>`:''}
+  <a href="${H}#kesfet">Keşfet</a><a href="${H}#son">Son yazılar</a>${A.some(a=>a.engine)?`<a href="${H}#motorlar">Etkileşimli yazılar</a>`:''}<a href="${H}#misyon">Misyonumuz</a><a href="${H}#yazarlar">Yazarlar</a>${write?`<a href="${H}#yazar-ol">Yazar ol</a>`:''}
   <div class="sfoot"><b>Kategoriler</b><div>${site.categories.map(c=>`<a class="sc2" href="./?kategori=${encodeURIComponent(c)}#son" data-c="${esc(c)}">${esc(c)}</a>`).join('')}</div></div>`;
   $('foot').innerHTML=`<div class="wrap">
-  <div><a class="logo" href="./" style="padding:0;color:var(--ink)">${document.querySelector('nav .logo svg').outerHTML}DOKTRİNOLOJİ</a><p style="margin-top:12px">${esc(site.tagline)}</p></div>
+  <div><a class="logo" href="./" style="padding:0;color:var(--ink)">${document.querySelector('nav .logo svg').outerHTML}DOCTRINOLOGY</a><p style="margin-top:12px">${esc(site.tagline)}</p></div>
   <div><h4>Keşfet</h4><a href="${H}#son">Son yazılar</a>${A.some(a=>a.engine)?`<a href="${H}#motorlar">Etkileşimli yazılar</a>`:''}<a href="${H}#yazarlar">Yazarlar</a></div>
   <div><h4>Kategoriler</h4>${site.categories.slice(0,5).map(c=>`<a href="./?kategori=${encodeURIComponent(c)}#son">${esc(c)}</a>`).join('')}</div>
-  <div><h4>Platform</h4>${write?`<a href="${H}#yazar-ol">Yazar ol</a>`:''}<a href="feed.xml">RSS</a></div>
+  <div><h4>Platform</h4><a href="${H}#misyon">Misyonumuz</a>${write?`<a href="${H}#yazar-ol">Yazar ol</a>`:''}<a href="feed.xml">RSS</a></div>
   <div class="copy"><span>© ${new Date().getFullYear()} ${esc(site.title)}</span><span>${sampleNote()}</span></div></div>`;
   const side=$('side'),scrim=$('scrim');
   const menu=o=>{side.classList.toggle('open',o);side.setAttribute('aria-hidden',!o);scrim.hidden=!o;$('mb').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)$('mc2').focus()};
@@ -75,6 +75,11 @@ ${engs.length?`<section class="band dark" id="motorlar"><div class="wrap engs">
   <div><h2>Okumakla kalmayın, deneyin</h2></div>
   <div class="etiles">${engs.map(a=>`<a class="etile" href="${link(a)}">${cover(a,false)}<div class="t"><b>${esc(a.engine)}</b><span>${esc(a.title)}</span></div></a>`).join('')}</div>
 </div></section>`:''}
+<section class="band mis" id="misyon"><div class="wrap">
+  <h2>Misyonumuz</h2>
+  <div><p class="mlead">Genç doktrinleri dünyaya duyurmak için varız.</p>
+  <p>Yazarlarımız ciddi bir incelemeden geçerek aramıza katılır. Klişe konulara yer vermeyiz: bugünün meselelerini ele alır, geleceği tartışır, geçmişte yaşananları yeniden yorumlarız.</p></div>
+</div></section>
 <section class="band" id="yazarlar"><div class="wrap">
   <h2>Yazarlar</h2>
   <div class="auths">${Object.entries(site.authors).map(([k,u])=>`<button class="auth" data-a="${esc(k)}">${av(k)}<b>${esc(u.name)}</b><span>${esc(u.role)}</span><em>${A.filter(a=>a.author===k).length} yazı</em></button>`).join('')}</div>

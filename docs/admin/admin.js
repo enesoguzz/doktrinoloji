@@ -1,10 +1,10 @@
-// Doktrinoloji yönetim paneli. Sunucu yoktur: içerik, GitHub API'si üzerinden doğrudan depoya kaydedilir
+// Doctrinology yönetim paneli. Sunucu yoktur: içerik, GitHub API'si üzerinden doğrudan depoya kaydedilir
 // ve GitHub Pages siteyi bir iki dakika içinde yeniden yayımlar.
-import {render,esc,engineLabel,readMinutes,trDate,ENGINE_NAMES,WORD_LIMIT,wordCount,hasHeading,hasInlineImage} from '../assets/md.js?v=8';
-import {genAll} from '../assets/gen.js?v=8';
-import {COVERS} from '../assets/covers.js?v=8';
-import {ENGINES} from '../assets/engines.js?v=8';
-import {CFG} from './config.js?v=8';
+import {render,esc,engineLabel,readMinutes,trDate,ENGINE_NAMES,WORD_LIMIT,wordCount,hasHeading,hasInlineImage} from '../assets/md.js?v=9';
+import {genAll} from '../assets/gen.js?v=9';
+import {COVERS} from '../assets/covers.js?v=9';
+import {ENGINES} from '../assets/engines.js?v=9';
+import {CFG} from './config.js?v=9';
 
 const $=id=>document.getElementById(id);
 const root=$('root');
@@ -128,7 +128,7 @@ async function enter(){
   return '';
 }
 function viewLogin(msg){
-  root.innerHTML=`<div class="login"><a class="logo" href="../">${LOGO}DOKTRİNOLOJİ</a>
+  root.innerHTML=`<div class="login"><a class="logo" href="../">${LOGO}DOCTRINOLOGY</a>
   <h1>Yönetim paneli</h1>
   <p style="color:var(--mute)">Yazılar doğrudan sitenin GitHub deposuna (<b>${esc(CFG.owner)}/${esc(CFG.repo)}</b>) kaydedilir. Giriş için bu depoya yazma izni olan bir GitHub erişim anahtarı gerekir. Anahtar yalnızca bu tarayıcıda saklanır ve GitHub dışında hiçbir yere gönderilmez.</p>
   <div class="panel" style="margin-top:20px"><form id="lf">

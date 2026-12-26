@@ -1,4 +1,4 @@
-// Doktrinoloji: yazı gövdesi için küçük Markdown işleyici. Site ve yönetim paneli ortak kullanır.
+// Doctrinology: yazı gövdesi için küçük Markdown işleyici. Site ve yönetim paneli ortak kullanır.
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export const ENGINE_NAMES={'tehlike-bolgesi':'Tehlike bölgesi simülatörü','gauss':'Gauss eliminasyonu motoru'};

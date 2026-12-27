@@ -1,9 +1,9 @@
 // Doctrinology panelleri. /admin/ yönetim paneli, /uye/ üyelik ve yazı ekranlarıdır; ikisi de bu dosyayı kullanır.
 // Buradaki görünürlük kuralları yalnızca kolaylık içindir. Asıl yetki kuralları veritabanındadır (supabase/migrations).
-import {render,esc,engineLabel,readMinutes,trDate,ENGINE_NAMES,WORD_LIMIT,wordCount,hasHeading,hasInlineImage} from './md.js?v=10';
-import {COVERS} from './covers.js?v=10';
-import {ENGINES} from './engines.js?v=10';
-import {DB} from './db.config.js?v=10';
+import {render,esc,engineLabel,readMinutes,trDate,ENGINE_NAMES,WORD_LIMIT,wordCount,hasHeading,hasInlineImage} from './md.js?v=11';
+import {COVERS} from './covers.js?v=11';
+import {ENGINES} from './engines.js?v=11';
+import {DB} from './db.config.js?v=11';
 
 const $=id=>document.getElementById(id);
 const root=$('root');
@@ -311,8 +311,8 @@ async function viewEdit(id){
   const touch=()=>{dirty=true;preview()};
   if(ADMIN){let t=!isNew;$('e-title').addEventListener('input',()=>{if(!t)$('e-slug').value=slugify($('e-title').value)});$('e-slug').oninput=()=>t=true}
   root.querySelector('.panel').addEventListener('input',e=>{if(e.target.id!=='e-eng')touch()});
-  $('e-up').onclick=()=>pickImage(p=>{a.cover=p;showCov();touch()},2000);
-  $('e-rm').onclick=()=>{a.cover='';showCov();touch()};
+  $('e-up').onclick=()=>pickImage(p=>{a.cover=p;a.cover_alt='';showCov();touch()},2000);
+  $('e-rm').onclick=()=>{a.cover='';a.cover_alt='';showCov();touch()};
   const insert=(text,selFrom,selTo)=>{const s=ta.selectionStart,e=ta.selectionEnd;ta.setRangeText(text,s,e,'end');if(selFrom!=null)ta.setSelectionRange(s+selFrom,s+selTo);ta.focus();touch()};
   const block=text=>{const s=ta.selectionStart,pre=ta.value.slice(0,s);const lead=!pre||pre.endsWith('\n\n')?'':pre.endsWith('\n')?'\n':'\n\n';ta.setSelectionRange(s,s);insert(lead+text+'\n\n')};
   root.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const [l,r,ph]=b.dataset.w.split('|');const sel=ta.value.slice(ta.selectionStart,ta.selectionEnd)||ph;insert(l+sel+r,l.length,l.length+sel.length)});
@@ -329,7 +329,7 @@ async function viewEdit(id){
     if(status==='draft'&&st==='published'&&!await ask({title:'Yazı yayından kaldırılsın mı?',text:'Taslak olarak saklanır.',yes:'Yayından kaldır',danger:true}))return;
     const done=await run(status==='published'?'Yayımlanıyor…':status==='submitted'?'Gönderiliyor…':'Kaydediliyor…',async()=>{
       a.cover=await upload(a.cover);
-      const row={title:a.title,dek:a.dek,cat:a.cat,cover:a.cover,body:a.body,status,minutes:Math.min(60,readMinutes(a.body)),engine:engineLabel(a.body).slice(0,200)};
+      const row={title:a.title,dek:a.dek,cat:a.cat,cover:a.cover,cover_alt:a.cover_alt||'',body:a.body,status,minutes:Math.min(60,readMinutes(a.body)),engine:engineLabel(a.body).slice(0,200)};
       if(ADMIN)Object.assign(row,{author:a.author,date:a.date,featured:a.featured,...(status==='returned'?{review_note:note}:{})});
       if(a.id){
         if(ADMIN&&st!=='published'&&a.slug)row.slug=a.slug;

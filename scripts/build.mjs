@@ -4,7 +4,10 @@ import {genAll} from '../docs/assets/gen.js';
 const docs=path.join(path.dirname(fileURLToPath(import.meta.url)),'..','docs');
 const read=p=>JSON.parse(fs.readFileSync(path.join(docs,p),'utf8'));
 const files=genAll(read('content/site.json'),read('content/index.json'));
-// Yayından kalkan yazıların eski sayfaları silinir
-for(const d of fs.existsSync(path.join(docs,'yazi'))?fs.readdirSync(path.join(docs,'yazi')):[])if(!files[`yazi/${d}/index.html`])fs.rmSync(path.join(docs,'yazi',d),{recursive:true});
+// Yayından kalkan yazıların ve yazarların eski sayfaları silinir
+for(const k of ['yazi','yazarlar']){
+  const dir=path.join(docs,k);
+  for(const e of fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}):[])if(e.isDirectory()&&!files[`${k}/${e.name}/index.html`])fs.rmSync(path.join(dir,e.name),{recursive:true});
+}
 for(const [p,c] of Object.entries(files)){const f=path.join(docs,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,c)}
 console.log(Object.keys(files).length+' dosya üretildi');

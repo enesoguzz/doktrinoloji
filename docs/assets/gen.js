@@ -1,20 +1,21 @@
 // Doctrinology: içerikten üretilen dosyalar (sayfa iskeletleri, site haritası, RSS).
 // scripts/build.mjs kullanır; scripts/sync.mjs de veritabanından içerik çektikten sonra onu çalıştırır.
-import {esc} from './md.js?v=10';
+import {esc} from './md.js?v=11';
 
 // Tarayıcı önbelleği: sitenin kodu (CSS/JS) her değiştiğinde bu sayıyı artırın.
-export const V='10';
+export const V='11';
 
 const FONTS=`<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">`;
 const LOGO=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="var(--acc)"/><path d="M9 8h6.5a8 8 0 0 1 0 16H9z" fill="none" stroke="#fff" stroke-width="3"/><rect x="13" y="13.5" width="5" height="5" fill="#fff"/></svg>`;
 
 export const siteUrl=site=>String(site.url||'').replace(/\/*$/,'/');
+const authorUrl=(site,k)=>`${siteUrl(site)}yazarlar/${k}/`;
 const published=ix=>ix.articles.filter(a=>a.status==='published').sort((a,b)=>b.date.localeCompare(a.date));
 const imageOf=(site,a)=>a&&/^https:/.test(a.cover)?a.cover:siteUrl(site)+(a&&a.cover&&!a.cover.startsWith('builtin:')?a.cover:'assets/og.png');
 
-export function shell(site,{title,desc,path='',base='',art=null,kind='home'}){
-  const url=siteUrl(site)+path,img=imageOf(site,art),au=art&&site.authors[art.author];
-  const ld=art?{'@context':'https://schema.org','@type':'Article',headline:art.title,description:art.dek,datePublished:art.date,image:img,mainEntityOfPage:url,author:{'@type':'Person',name:au?au.name:site.title},publisher:{'@type':'Organization',name:site.title}}:{'@context':'https://schema.org','@type':'WebSite',name:site.title,url:siteUrl(site),description:site.tagline};
+export function shell(site,{title,desc,path='',base='',art=null,author='',kind='home'}){
+  const url=siteUrl(site)+path,img=imageOf(site,art),au=art&&site.authors[art.author],who=author&&site.authors[author];
+  const ld=art?{'@context':'https://schema.org','@type':'Article',headline:art.title,description:art.dek,datePublished:art.date,image:img,mainEntityOfPage:url,author:{'@type':'Person',name:au?au.name:site.title,...(au?{url:authorUrl(site,art.author)}:{})},publisher:{'@type':'Organization',name:site.title}}:who?{'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:who.name,description:who.bio,url}}:{'@context':'https://schema.org','@type':'WebSite',name:site.title,url:siteUrl(site),description:site.tagline};
   return `<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -23,9 +24,9 @@ export function shell(site,{title,desc,path='',base='',art=null,kind='home'}){
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${base?`<base href="${esc(base)}">\n`:''}${kind==='404'?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${esc(url)}">`}
-<meta name="dok:kind" content="${kind}">${art?`\n<meta name="dok:slug" content="${esc(art.slug)}">`:''}
+<meta name="dok:kind" content="${kind}">${art?`\n<meta name="dok:slug" content="${esc(art.slug)}">`:''}${who?`\n<meta name="dok:author" content="${esc(author)}">`:''}
 <meta property="og:site_name" content="${esc(site.title)}">
-<meta property="og:type" content="${art?'article':'website'}">
+<meta property="og:type" content="${art?'article':who?'profile':'website'}">
 <meta property="og:title" content="${esc(art?art.title:title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url)}">
@@ -47,7 +48,7 @@ ${FONTS}
 </div></nav>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="side" id="side" aria-label="Menü" aria-hidden="true"></aside>
-<main id="app"><div class="band boot"><div class="wrap"><h1>${esc(art?art.title:site.title)}</h1><p>${esc(desc)}</p><noscript><p>Bu siteyi görüntülemek için tarayıcınızda JavaScript'in açık olması gerekir.</p></noscript></div></div></main>
+<main id="app"><div class="band boot"><div class="wrap"><h1>${esc(art?art.title:who?who.name:kind==='authors'?'Yazarlar':site.title)}</h1><p>${esc(desc)}</p><noscript><p>Bu siteyi görüntülemek için tarayıcınızda JavaScript'in açık olması gerekir.</p></noscript></div></div></main>
 <footer class="band" id="foot"></footer>
 <script type="module" src="assets/app.js?v=${V}"></script>
 </body>
@@ -57,7 +58,7 @@ ${FONTS}
 
 export function sitemap(site,ix){
   const u=siteUrl(site),arts=published(ix);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${esc(u)}</loc>${arts[0]?`<lastmod>${arts[0].date}</lastmod>`:''}</url>\n${arts.map(a=>`<url><loc>${esc(u)}yazi/${a.slug}/</loc><lastmod>${a.date}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${esc(u)}</loc>${arts[0]?`<lastmod>${arts[0].date}</lastmod>`:''}</url>\n${arts.map(a=>`<url><loc>${esc(u)}yazi/${a.slug}/</loc><lastmod>${a.date}</lastmod></url>`).join('\n')}\n${[`${u}yazarlar/`,...Object.keys(site.authors).map(k=>authorUrl(site,k))].map(x=>`<url><loc>${esc(x)}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
 export function feed(site,ix){
@@ -71,6 +72,8 @@ export function genAll(site,ix){
   out['index.html']=shell(site,{title:`${site.title} · Genç doktrinler`,desc:site.tagline,kind:'home'});
   out['404.html']=shell(site,{title:`Sayfa bulunamadı · ${site.title}`,desc:'Aradığınız sayfa bulunamadı.',base:rootPath,kind:'404'});
   for(const a of published(ix))out[`yazi/${a.slug}/index.html`]=shell(site,{title:`${a.title} · ${site.title}`,desc:a.dek,path:`yazi/${a.slug}/`,base:'../../',art:a,kind:'article'});
+  out['yazarlar/index.html']=shell(site,{title:`Yazarlar · ${site.title}`,desc:`${site.title} yazarları ve yazıları.`,path:'yazarlar/',base:'../',kind:'authors'});
+  for(const [k,w] of Object.entries(site.authors))out[`yazarlar/${k}/index.html`]=shell(site,{title:`${w.name} · ${site.title}`,desc:w.bio||`${w.name} imzalı yazılar.`,path:`yazarlar/${k}/`,base:'../../',author:k,kind:'author'});
   out['sitemap.xml']=sitemap(site,ix);
   out['feed.xml']=feed(site,ix);
   out['robots.txt']=`User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /uye/\n\nSitemap: ${u}sitemap.xml\n`;

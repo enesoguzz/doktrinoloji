@@ -7,9 +7,18 @@
     "Teknoloji",
     "Şehir",
     "Toplum",
-    "Çevre"
+    "Çevre",
+    "Enerji",
+    "Uzay"
   ],
   "authors": {
+    "enes-oguz": {
+      "name": "Enes Oğuz",
+      "role": "Yazar",
+      "color": "#1a2ad1",
+      "bio": "Bilim, teknoloji ve toplumun kesişiminde, bugünün tartışmaları ve geleceğin soruları üzerine yazıyor.",
+      "photo": ""
+    },
     "ela": {
       "name": "Ela Karaman",
       "role": "Gıda mühendisliği öğrencisi",

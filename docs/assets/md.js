@@ -1,7 +1,25 @@
 // Doctrinology: yazı gövdesi için küçük Markdown işleyici. Site ve yönetim paneli ortak kullanır.
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-export const ENGINE_NAMES={'tehlike-bolgesi':'Tehlike bölgesi simülatörü','gauss':'Gauss eliminasyonu motoru'};
+export const ENGINE_NAMES={'tehlike-bolgesi':'Tehlike bölgesi simülatörü','gauss':'Gauss eliminasyonu motoru',
+  'taklit':'Taklit motoru',
+  'denetim':'Kaç hata gözden kaçar?',
+  'fuzyon':'Kendi füzyon santraliniz',
+  'nukleer':'Nükleer elektriğin maliyeti',
+  'sebeke':'Bir günün şebekesi',
+  'perde':'Perdeyi çek, sonra bırak',
+  'karbon':'Karbonun faturası',
+  'gompertz':'Yaşlanmanın saati',
+  'emeklilik':'Emekliliğin üç düğmesi',
+  'yazi-hizi':'Aynı cümle, dört hız',
+  'kuantum-yaris':'Klasik ile kuantumun yarışı',
+  'mosca':'Geç kaldınız mı?',
+  'hata-duzeltme':'Kuantum hata düzeltme',
+  'yorunge':'Uyduyu bırak ve unut',
+  'su-payi':'Kişi başına düşen su',
+  'toprak':'Tarlanın ömrü',
+  'kusaklar':'Yüz kişinin torunları',
+  'uc-kol':'Üç kolla denge aramak'};
 
 const safeUrl=u=>{u=String(u).trim();const m=u.match(/^([a-z][a-z0-9+.-]*):/i);return !m||/^(https?|mailto)$/i.test(m[1])?u:'#'};
 

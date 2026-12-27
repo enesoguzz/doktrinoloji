@@ -1,10 +1,10 @@
 // Doctrinology yönetim paneli. Sunucu yoktur: içerik, GitHub API'si üzerinden doğrudan depoya kaydedilir
 // ve GitHub Pages siteyi bir iki dakika içinde yeniden yayımlar.
-import {render,esc,engineLabel,readMinutes,trDate,ENGINE_NAMES,WORD_LIMIT,wordCount,hasHeading,hasInlineImage} from '../assets/md.js?v=9';
-import {genAll} from '../assets/gen.js?v=9';
-import {COVERS} from '../assets/covers.js?v=9';
-import {ENGINES} from '../assets/engines.js?v=9';
-import {CFG} from './config.js?v=9';
+import {render,esc,engineLabel,readMinutes,trDate,ENGINE_NAMES,WORD_LIMIT,wordCount,hasHeading,hasInlineImage} from '../assets/md.js?v=10';
+import {genAll} from '../assets/gen.js?v=10';
+import {COVERS} from '../assets/covers.js?v=10';
+import {ENGINES} from '../assets/engines.js?v=10';
+import {CFG} from './config.js?v=10';
 
 const $=id=>document.getElementById(id);
 const root=$('root');
@@ -52,7 +52,7 @@ async function commit(message,mutate,tries=2){
   const head=await headSha();
   const [s,ix]=(await Promise.all([readFile('content/site.json',head),readFile('content/index.json',head)])).map(t=>JSON.parse(t));
   const pub=x=>x.articles.filter(a=>a.status==='published').map(a=>a.slug);
-  const before=pub(ix);
+  const before=pub(ix),authorsBefore=Object.keys(s.authors);
   const ch=await mutate(s,ix)||{};
   ix.articles.sort((a,b)=>b.date.localeCompare(a.date));
   const files={...(ch.files||{}),'content/site.json':J(s),'content/index.json':J(ix),...genAll(s,ix)};
@@ -61,7 +61,7 @@ async function commit(message,mutate,tries=2){
   const media=Object.keys(pending).filter(p=>!pending[p].done&&used.includes(p));
   for(const p of media){const b=await gh(`${R}/git/blobs`,{method:'POST',body:{content:pending[p].b64,encoding:'base64'}});tree.push({path:`${CFG.root}/${p}`,mode:'100644',type:'blob',sha:b.sha})}
   const after=pub(ix);
-  const del=[...(ch.del||[]),...before.filter(x=>!after.includes(x)).map(x=>`yazi/${x}/index.html`)];
+  const del=[...(ch.del||[]),...before.filter(x=>!after.includes(x)).map(x=>`yazi/${x}/index.html`),...authorsBefore.filter(k=>!s.authors[k]).map(k=>`yazarlar/${k}/index.html`)];
   for(const p of del)tree.push({path:`${CFG.root}/${p}`,mode:'100644',type:'blob',sha:null});
   try{
     const base=(await gh(`${R}/git/commits/${head}`)).tree.sha;
@@ -221,8 +221,8 @@ async function viewEdit(slug){
   $('e-title').oninput=()=>{if(!slugTouched)$('e-slug').value=slugify($('e-title').value);touch()};
   $('e-slug').oninput=()=>{slugTouched=true;touch()};
   ['e-dek','e-author','e-cat','e-date','e-feat','body-in'].forEach(id=>$(id).addEventListener('input',touch));
-  $('e-up').onclick=()=>pickImage(p=>{a.cover=p;showCov();touch()},2000);
-  $('e-rm').onclick=()=>{a.cover='';showCov();touch()};
+  $('e-up').onclick=()=>pickImage(p=>{a.cover=p;a.coverAlt='';showCov();touch()},2000);
+  $('e-rm').onclick=()=>{a.cover='';a.coverAlt='';showCov();touch()};
   const insert=(text,selFrom,selTo)=>{const s=ta.selectionStart,e=ta.selectionEnd;ta.setRangeText(text,s,e,'end');if(selFrom!=null)ta.setSelectionRange(s+selFrom,s+selTo);ta.focus();touch()};
   const block=text=>{const s=ta.selectionStart,pre=ta.value.slice(0,s);const lead=!pre||pre.endsWith('\n\n')?'':pre.endsWith('\n')?'\n':'\n\n';ta.setSelectionRange(s,s);insert(lead+text+'\n\n')};
   root.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const [l,r,ph]=b.dataset.w.split('|');const sel=ta.value.slice(ta.selectionStart,ta.selectionEnd)||ph;insert(l+sel+r,l.length,l.length+sel.length)});

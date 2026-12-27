@@ -9,5 +9,6 @@ We created a program which solves system of linear equations. Two files are bein
 
 - **Yönetim paneli:** sitenin `/admin/` adresi. Yazı ekleme ve düzenleme, görsel yükleme, yazarlar ve site ayarları buradan yapılır. Giriş için bu depoya "Contents: Read and write" izni olan bir GitHub erişim anahtarı gerekir. Panel her kayıtta depoya tek bir commit atar, site bir iki dakika içinde güncellenir.
 - **İçerik:** `docs/content/site.json` (ayarlar, yazarlar, kategoriler), `docs/content/index.json` (yazı listesi), `docs/content/yazilar/*.json` (yazılar), `docs/media/` (yüklenen görseller).
-- **Üretilen dosyalar:** `docs/index.html`, `docs/404.html`, `docs/yazi/*/index.html`, `docs/sitemap.xml`, `docs/feed.xml`, `docs/robots.txt`. Panel bunları kendisi yeniler. İçerik elle değiştirilirse `node scripts/build.mjs` çalıştırılmalıdır.
+- **Etkileşimli motorlar:** `docs/assets/engines.js` ve `docs/assets/motorlar.js`. Yazının içine `[[motor:adi]]` satırıyla eklenir; adları `docs/assets/md.js` içindeki `ENGINE_NAMES` listesindedir.
+- **Üretilen dosyalar:** `docs/index.html`, `docs/404.html`, `docs/yazi/*/index.html`, `docs/yazarlar/` (yazar listesi ve yazar sayfaları), `docs/sitemap.xml`, `docs/feed.xml`, `docs/robots.txt`. Panel bunları kendisi yeniler. İçerik elle değiştirilirse `node scripts/build.mjs` çalıştırılmalıdır.
 - **Depo ya da dal değişirse:** `docs/admin/config.js` güncellenmelidir. Site adresi değişirse panelde Ayarlar → Site adresi güncellenmelidir.

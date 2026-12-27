@@ -1,3 +1,5 @@
+import {MOTORLAR} from './motorlar.js?v=10';
+
 const $=id=>document.getElementById(id);
 function food(el){
   el.innerHTML=`<div class="ehead"><b>Tehlike bölgesi simülatörü</b><small>Basitleştirilmiş eğitim modeli, laboratuvar sonucu değildir</small></div>
@@ -66,4 +68,4 @@ function matrix(el){
   $('mx').onclick=()=>{pi=(pi+1)%P.length;inputs(P[pi]);run()};
 }
 
-export const ENGINES={'tehlike-bolgesi':food,'gauss':matrix};
+export const ENGINES={'tehlike-bolgesi':food,'gauss':matrix,...MOTORLAR};

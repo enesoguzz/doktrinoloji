@@ -1,4 +1,4 @@
-import {MOTORLAR} from './motorlar.js?v=10';
+import {MOTORLAR} from './motorlar.js?v=11';
 
 const $=id=>document.getElementById(id);
 function food(el){

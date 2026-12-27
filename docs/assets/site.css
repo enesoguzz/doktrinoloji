@@ -358,3 +358,50 @@ h2{font-size:clamp(24px,2.6vw,32px)}
 @media(max-width:760px){.mis .wrap{grid-template-columns:minmax(0,1fr)}.mis p{font-size:17px}}
 .logo svg{flex:none}
 @media(max-width:760px){footer .wrap>div:first-child{grid-column:1/-1}}
+/* v10: motorlar */
+:root{--c1:light-dark(#2f40e6,#7f8bff);--c2:light-dark(#d9622b,#d96c35)}
+.mx .fe{align-items:start}
+.mxc,.mxo{display:grid;gap:14px;align-content:start}
+.mxo>small{color:var(--mute);font-size:14px;margin-bottom:-8px}
+.mxo .big{letter-spacing:-.02em;font-size:clamp(28px,4vw,40px);line-height:1.1}
+label.rng{margin:0;gap:2px;font-weight:500}
+label.rng div{gap:12px;align-items:baseline;font-size:14px;line-height:1.35}
+label.rng output{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mxp{display:flex;flex-wrap:wrap;gap:8px}
+.mxp .chip{font-size:14px;min-height:40px;padding:6px 12px;flex:0 1 auto;text-align:left}
+.plot{position:relative}
+.plot svg{width:100%;height:auto;touch-action:pan-y;overflow:visible}
+.plot text{fill:var(--mute);font:12px "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.hbs{display:grid;gap:12px}
+.hbr>div{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.35;margin-bottom:5px}
+.hbr span{color:var(--mute)}.hbr b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.trk{display:flex;gap:2px;height:12px;background:var(--line)}
+.trk i{display:block;height:100%;transition:width .25s}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.lgd i,.tip i{display:inline-block;width:10px;height:10px;margin-right:6px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);padding:8px 10px;font-size:13px;line-height:1.5;display:grid;white-space:nowrap}
+.tip[hidden]{display:none}
+.say{font-family:"Source Serif 4",Georgia,serif;font-size:22px;line-height:1.45;margin:18px 0;min-height:4.4em;hyphens:none!important}
+.wpm{border-top:1px solid var(--line);padding:10px 0}
+.wpm>div{display:flex;justify-content:space-between;gap:12px;font-size:14px}.wpm span{color:var(--mute)}
+.wpm p{margin:4px 0 0!important;font-size:16px;line-height:1.5;min-height:3em;hyphens:none!important}
+@media(max-width:600px){.wpm p{min-height:4.5em}.say{font-size:20px;min-height:7.3em}}
+/* v10: yazarlar */
+.shl{color:var(--acc);font-weight:600;font-size:15px}.shl:hover{text-decoration:underline;text-underline-offset:3px}
+.ph1{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.alist{display:grid}
+.arow{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px 24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.arow .av{width:64px;height:64px;font-size:22px}
+.arow b{display:block;font-size:20px;line-height:1.25;letter-spacing:-.015em}
+.arow span:not(.av){color:var(--mute);font-size:15px}.arow p{margin:0;color:var(--mute);font-size:15px}
+.arow em{font-style:normal;font-weight:600;font-size:14px;color:var(--acc);white-space:nowrap}
+.arow:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;margin:8px 0 clamp(32px,4vw,52px)}
+.phead .av{width:96px;height:96px;font-size:32px}
+.prole{color:var(--mute);margin:6px 0 0}.pbio{font-size:18px;line-height:1.55;max-width:58ch;margin:14px 0 0}.pmeta{font-size:14px;color:var(--mute);margin:12px 0 0}
+.more{display:grid;justify-items:center;gap:10px;margin-top:32px}.more small{color:var(--mute);font-size:14px}
+a.by:hover b,.abox b a:hover{text-decoration:underline;text-underline-offset:3px}
+.abox .shl{display:inline-block;margin-top:10px}
+@media(max-width:760px){.arow{grid-template-columns:52px minmax(0,1fr) auto;gap:6px 14px;padding:18px 0}.arow .av{width:52px;height:52px;font-size:18px}.arow p{grid-column:2/-1}.arow em{grid-column:3;grid-row:1}
+.phead{gap:16px}.phead .av{width:64px;height:64px;font-size:22px}.phead .pbio,.phead .pmeta{margin-left:-80px}.phead .pbio{margin-top:22px;font-size:17px}}
+@media(min-width:981px){.auths{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}

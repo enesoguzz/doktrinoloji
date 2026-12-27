@@ -12,7 +12,8 @@
       "cover": "media/dusunen-makine.jpg",
       "coverAlt": "Aynanın iki yanında duran, biri düz çizgilerden diğeri noktalardan kurulu iki yüz profili",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "fuzyon-otuz-yil",
@@ -26,7 +27,8 @@
       "cover": "media/fuzyon-otuz-yil.jpg",
       "coverAlt": "Halka biçimli manyetik bir kafesin içinde parlayan plazma",
       "status": "published",
-      "featured": true
+      "featured": true,
+      "sample": false
     },
     {
       "slug": "gunesi-karartmak",
@@ -40,7 +42,8 @@
       "cover": "media/gunesi-karartmak.jpg",
       "coverAlt": "Yarısı ince bir perdeyle örtülmüş büyük bir güneş ve üzerinden geçen küçük bir uçak",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "crispr-hastaligi-silmek",
@@ -54,7 +57,8 @@
       "cover": "media/crispr-hastaligi-silmek.jpg",
       "coverAlt": "Tek bir basamağı farklı renkte parlayan DNA sarmalı",
       "status": "published",
-      "featured": true
+      "featured": true,
+      "sample": false
     },
     {
       "slug": "yaslanma-hastalik-mi",
@@ -68,7 +72,8 @@
       "cover": "media/yaslanma-hastalik-mi.jpg",
       "coverAlt": "Kum saatinin içinde kum yerine akan hücreler",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "bilinc-olculebilir-mi",
@@ -82,7 +87,8 @@
       "cover": "media/bilinc-olculebilir-mi.jpg",
       "coverAlt": "Karanlık bir kafa silueti içinde yayılan ışık dalgaları",
       "status": "published",
-      "featured": true
+      "featured": true,
+      "sample": false
     },
     {
       "slug": "kuantum-neyi-cozecek",
@@ -96,7 +102,8 @@
       "cover": "media/kuantum-neyi-cozecek.jpg",
       "coverAlt": "Dalgaların üst üste binerek tek bir parlak noktada buluştuğu soyut desen",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "aya-donus",
@@ -110,7 +117,8 @@
       "cover": "media/aya-donus.jpg",
       "coverAlt": "Ay ufkunun ardından yükselen Dünya ve Ay'a kıvrılan bir yörünge izi",
       "status": "published",
-      "featured": true
+      "featured": true,
+      "sample": false
     },
     {
       "slug": "suyun-jeopolitigi",
@@ -124,7 +132,8 @@
       "cover": "media/suyun-jeopolitigi.jpg",
       "coverAlt": "Sınır çizgisiyle ikiye bölünmüş, bir yanı dolu bir yanı çatlamış nehir yatağı",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "kuculen-nufuslar",
@@ -138,7 +147,8 @@
       "cover": "media/kuculen-nufuslar.jpg",
       "coverAlt": "Kuşaktan kuşağa küçülen insan figürlerinden oluşan ters bir piramit",
       "status": "published",
-      "featured": true
+      "featured": true,
+      "sample": false
     },
     {
       "slug": "uzmanlik-neye-yarar",
@@ -152,7 +162,8 @@
       "cover": "media/uzmanlik-neye-yarar.jpg",
       "coverAlt": "Büyük bir büyüteç altında tek bir hatalı kareyi gösteren düzenli kareler ızgarası",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "nukleerin-donusu",
@@ -166,7 +177,8 @@
       "cover": "media/nukleerin-donusu.jpg",
       "coverAlt": "Gece göğü altında tek bir ışığı yanan soğutma kuleleri",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "karbonu-kim-odeyecek",
@@ -180,7 +192,8 @@
       "cover": "media/karbonu-kim-odeyecek.jpg",
       "coverAlt": "Havadaki noktacıkları içine çeken dev vantilatör sırası ve yer altına inen borular",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "tasarlanmis-canlilar",
@@ -194,7 +207,8 @@
       "cover": "media/tasarlanmis-canlilar.jpg",
       "coverAlt": "İçinde küçük bir fabrika taşıyan yuvarlak bir hücre",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "yuz-yil-ekonomisi",
@@ -208,7 +222,8 @@
       "cover": "media/yuz-yil-ekonomisi.jpg",
       "coverAlt": "Üç renkli bölümden oluşan uzun bir merdiven, son basamakları yeniden başa bağlanıyor",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "beyin-cipleri",
@@ -222,7 +237,8 @@
       "cover": "media/beyin-cipleri.jpg",
       "coverAlt": "Beyin biçimindeki devre yollarından bir klavye tuşuna akan ışık",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "sifrelerin-kirilacagi-gun",
@@ -236,7 +252,8 @@
       "cover": "media/sifrelerin-kirilacagi-gun.jpg",
       "coverAlt": "Zamana yayılan ince bir çizginin sonunda çatlayan büyük bir asma kilit",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "yorunge-doldu",
@@ -250,7 +267,8 @@
       "cover": "media/yorunge-doldu.jpg",
       "coverAlt": "Dünya çevresindeki halkalarda dolaşan yüzlerce parça ve birbirine çarpan iki uydu",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "laboratuvar-eti",
@@ -264,7 +282,8 @@
       "cover": "media/laboratuvar-eti.jpg",
       "coverAlt": "Cam fanus altında, laboratuvar kabından çatala uzanan bir biftek dilimi",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "genclik-ve-yenilik",
@@ -278,7 +297,8 @@
       "cover": "media/genclik-ve-yenilik.jpg",
       "coverAlt": "Yaşlı bir ağacın gövdesinden fışkıran parlak yeni sürgünler",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "algoritma-sorumluluk",
@@ -292,7 +312,8 @@
       "cover": "media/algoritma-sorumluluk.jpg",
       "coverAlt": "Büyük bir çarkın altında, ışık huzmesi içinde tek başına duran küçük insan figürü",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "unutulan-sebeke",
@@ -306,7 +327,8 @@
       "cover": "media/unutulan-sebeke.jpg",
       "coverAlt": "Gün batımında sıralanan yüksek gerilim direkleri ve aralarında kopuk kalan bir hat",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "uyum-cagi",
@@ -320,7 +342,8 @@
       "cover": "media/uyum-cagi.jpg",
       "coverAlt": "Kavurucu güneş altında, ağaç koridorlarının ikiye böldüğü bir şehrin kuşbakışı planı",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "genomun-siniri",
@@ -334,7 +357,8 @@
       "cover": "media/genomun-siniri.jpg",
       "coverAlt": "Kuşaklar boyunca dallanan bir soyağacının kökünde parlayan tek bir düğüm",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "uzun-omur-kime",
@@ -348,7 +372,8 @@
       "cover": "media/uzun-omur-kime.jpg",
       "coverAlt": "Yan yana iki mum; biri uzun ve gür, öteki kısa ve sönmek üzere",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "zihinsel-mahremiyet",
@@ -362,7 +387,8 @@
       "cover": "media/zihinsel-mahremiyet.jpg",
       "coverAlt": "Başın içinde kilitli küçük bir kapı ve anahtar deliğinden sızan ışık",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "kuantum-abartisi",
@@ -376,7 +402,8 @@
       "cover": "media/kuantum-abartisi.jpg",
       "coverAlt": "Gürültülü noktalardan oluşan bir alanda düzenli bir ızgaranın koruduğu tek berrak küre",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "ay-kimin",
@@ -390,7 +417,8 @@
       "cover": "media/ay-kimin.jpg",
       "coverAlt": "Yüzeyi parsel çizgileriyle bölünmüş, üzerinde rengârenk sınır kazıkları duran Ay",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "tukenen-toprak",
@@ -404,7 +432,8 @@
       "cover": "media/tukenen-toprak.jpg",
       "coverAlt": "Toprağın katmanlarını gösteren kesit; üstteki ince koyu tabaka rüzgârla dağılıyor",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "goc-tek-cikis-mi",
@@ -418,7 +447,8 @@
       "cover": "media/goc-tek-cikis-mi.jpg",
       "coverAlt": "Yaşlı bir şehre uzanan köprü üzerinde yürüyen farklı renklerde insan siluetleri",
       "status": "published",
-      "featured": false
+      "featured": false,
+      "sample": false
     },
     {
       "slug": "gida-guvenligi",
@@ -430,6 +460,7 @@
       "minutes": 1,
       "engine": "Tehlike bölgesi simülatörü",
       "cover": "builtin:food",
+      "coverAlt": "",
       "status": "published",
       "featured": true,
       "sample": true
@@ -444,6 +475,7 @@
       "minutes": 1,
       "engine": "Gauss eliminasyonu motoru",
       "cover": "builtin:matrix",
+      "coverAlt": "",
       "status": "published",
       "featured": true,
       "sample": true
@@ -458,6 +490,7 @@
       "minutes": 1,
       "engine": "",
       "cover": "builtin:city",
+      "coverAlt": "",
       "status": "published",
       "featured": true,
       "sample": true
@@ -472,6 +505,7 @@
       "minutes": 1,
       "engine": "",
       "cover": "builtin:law",
+      "coverAlt": "",
       "status": "published",
       "featured": true,
       "sample": true
@@ -486,6 +520,7 @@
       "minutes": 1,
       "engine": "",
       "cover": "builtin:alone",
+      "coverAlt": "",
       "status": "published",
       "featured": false,
       "sample": true
@@ -500,6 +535,7 @@
       "minutes": 1,
       "engine": "",
       "cover": "builtin:water",
+      "coverAlt": "",
       "status": "published",
       "featured": false,
       "sample": true

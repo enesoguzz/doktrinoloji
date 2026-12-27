@@ -8,6 +8,7 @@
   "minutes": 1,
   "engine": "Gauss eliminasyonu motoru",
   "cover": "builtin:matrix",
+  "coverAlt": "",
   "status": "published",
   "featured": true,
   "sample": true,

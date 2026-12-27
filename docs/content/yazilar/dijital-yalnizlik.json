@@ -8,6 +8,7 @@
   "minutes": 1,
   "engine": "",
   "cover": "builtin:alone",
+  "coverAlt": "",
   "status": "published",
   "featured": false,
   "sample": true,

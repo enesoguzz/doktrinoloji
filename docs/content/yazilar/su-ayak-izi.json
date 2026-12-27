@@ -8,6 +8,7 @@
   "minutes": 1,
   "engine": "",
   "cover": "builtin:water",
+  "coverAlt": "",
   "status": "published",
   "featured": false,
   "sample": true,

@@ -8,6 +8,7 @@
   "minutes": 1,
   "engine": "",
   "cover": "builtin:city",
+  "coverAlt": "",
   "status": "published",
   "featured": true,
   "sample": true,

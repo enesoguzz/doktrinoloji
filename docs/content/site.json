@@ -19,6 +19,13 @@
       "bio": "Bilim, teknoloji ve toplumun kesişiminde, bugünün tartışmaları ve geleceğin soruları üzerine yazıyor.",
       "photo": ""
     },
+    "arda": {
+      "name": "Arda Çelik",
+      "role": "Hukuk ve teknoloji",
+      "color": "#0f8f8a",
+      "bio": "Algoritmik kararların hukuktaki yerini sorguluyor. Dijital haklar üzerine yazıyor.",
+      "photo": ""
+    },
     "ela": {
       "name": "Ela Karaman",
       "role": "Gıda mühendisliği öğrencisi",
@@ -38,13 +45,6 @@
       "role": "Şehir plancısı adayı",
       "color": "#d99a17",
       "bio": "Şehirleri yürüyerek okuyor. Yaya ölçeğinde planlama ve kamusal alan üzerine çalışıyor.",
-      "photo": ""
-    },
-    "arda": {
-      "name": "Arda Çelik",
-      "role": "Hukuk ve teknoloji",
-      "color": "#0f8f8a",
-      "bio": "Algoritmik kararların hukuktaki yerini sorguluyor. Dijital haklar üzerine yazıyor.",
       "photo": ""
     }
   }
